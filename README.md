@@ -37,14 +37,29 @@ Small, focused examples. Each directory includes its own README.
 - **`building-blocks/kv-store`** – Read/modify/write a value in **AWS S3** using SigV4-signed HTTP requests, CRE secrets, and a **consensus read → single write** flow.
 - **`building-blocks/read-data-feeds`** – Read `decimals()` and `latestAnswer()` from **Chainlink Data Feeds** on a schedule; includes ABI/bindings and RPC config examples.
 - **`building-blocks/solana-read-write`** – Write a key/value report to a **Solana** program via the keystone forwarder, then read it back directly, on a cron schedule; includes an Anchor receiver program and deploy instructions.
+- **`building-blocks/compression-utils`** – Compress and decompress data with **fflate**, since the TypeScript SDK runs on QuickJS and has no Node.js `zlib`.
+- **`building-blocks/indexer-block-trigger`** – Process new blocks and transactions from **block-triggered webhooks** (Alchemy Notify).
+- **`building-blocks/indexer-data-fetch`** – Pull data from **The Graph** on a cron schedule.
+- **`building-blocks/xml-utils`** – Parse, validate and build **XML** with **fast-xml-parser**.
 
 ### Starter Templates
 More complex, end-to-end workflows. Each directory includes its own README (some marked **WIP**).
 
-- **`starter-template/custom-data-feed`** – Fetch off-chain data (HTTP) and **push updates on-chain**; shows cron scheduling, secrets, bindings, and chain writes.
-- **`starter-template/bring-your-own-data`** – NAV (Net Asset Value) & PoR (Proof of Reserve) templates for publishing your own data on-chain.
-- **`starter-template/multi-chain-token-manager`** – Orchestrate token operations and state across **multiple chains**.
-- **`starter-template/sports-resolution`** – Resolve sports game outcomes on-chain with an event-driven workflow, HTTP data sources, aggregation, and signed reports.
+- **`starter-templates/custom-data-feed`** – Fetch off-chain data (HTTP) and **push updates on-chain**; shows cron scheduling, secrets, bindings, and chain writes.
+- **`starter-templates/bring-your-own-data`** – NAV (Net Asset Value) & PoR (Proof of Reserve) templates for publishing your own data on-chain.
+- **`starter-templates/multi-chain-token-manager`** – Orchestrate token operations and state across **multiple chains**.
+- **`starter-templates/sports-resolution`** – Resolve sports game outcomes on-chain with an event-driven workflow, HTTP data sources, aggregation, and signed reports.
+- **`starter-templates/automation-migration`** – Move existing **Chainlink Automation** upkeeps to CRE.
+- **`starter-templates/circuit-breaker`** – Monitor on-chain events for anomalies and **pause contracts** when thresholds are breached.
+- **`starter-templates/confidential-workflows`** – Starter templates for building **confidential workflows**.
+- **`starter-templates/event-reactor`** – Listen for on-chain events, fetch off-chain context, and respond on-chain.
+- **`starter-templates/hello-confidential-workflows`** – Quickstart that runs a handler's callback inside a **secure enclave**.
+- **`starter-templates/keeper-bot`** – Cron-based contract maintenance: read state, check a condition, execute if needed.
+- **`starter-templates/prediction-market`** – Create, resolve, and dispute **binary markets** using Chainlink Data Feeds.
+- **`starter-templates/stablecoin-ace-ccip`** – Demo stablecoin issuance with **Proof of Reserve**, **ACE** and **CCIP**.
+- **`starter-templates/tokenized-asset-servicing`** – Off-chain data orchestration for **tokenized assets** with log triggers and HTTP.
+- **`starter-templates/vault-harvester`** – Check if vault yield is profitable, then harvest and compound.
+- **`starter-templates/verifiable-build`** – **Reproducible Docker-based builds** for CRE TypeScript workflows, so others can verify a deployed workflow.
 
 ---
 
@@ -65,7 +80,7 @@ We welcome contributions of new CRE workflow templates! If you have a useful wor
 1. **Fork the repository** and create a new branch for your template.
 2. **Add your workflow template** in the appropriate directory:
    - `building-blocks/` – for small, focused examples that teach a single concept
-   - `starter-template/` – for more complete, end-to-end workflows
+   - `starter-templates/` – for more complete, end-to-end workflows
 3. **Include a README** in your template directory explaining:
    - What the workflow does
    - Prerequisites and setup instructions
